@@ -99,11 +99,12 @@ export async function sendEmailOtp(
     return { cooldownRemaining: OTP_COOLDOWN_SECONDS, sent: true };
   }
 
-  console.log(`[DEV OTP] ${purpose} -> ${email}: ${otp}`);
+  // Until real SMTP (SMTP_HOST) is configured, return OTP for on-screen display
+  console.log(`[OTP] ${purpose} -> ${email}: ${otp}`);
   return {
     cooldownRemaining: OTP_COOLDOWN_SECONDS,
     sent: true,
-    ...(env.isProd ? {} : { devOtp: otp }),
+    devOtp: otp,
   };
 }
 
