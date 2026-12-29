@@ -87,7 +87,7 @@ export async function sendEmailOtp(
     </div>
   `;
 
-  const mailer = getMailer();
+  const mailer = env.enableEmailOtp ? getMailer() : null;
   if (mailer) {
     await mailer.sendMail({
       from: env.smtpFrom,
@@ -99,7 +99,7 @@ export async function sendEmailOtp(
     return { cooldownRemaining: OTP_COOLDOWN_SECONDS, sent: true };
   }
 
-  // Until real SMTP (SMTP_HOST) is configured, return OTP for on-screen display
+  // Show OTP on-screen when email delivery is disabled (ENABLE_EMAIL_OTP != 'true')
   console.log(`[OTP] ${purpose} -> ${email}: ${otp}`);
   return {
     cooldownRemaining: OTP_COOLDOWN_SECONDS,

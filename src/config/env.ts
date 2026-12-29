@@ -34,5 +34,6 @@ export const env = {
   smtpUser: process.env.SMTP_USER?.trim() || '',
   smtpPass: process.env.SMTP_PASS?.trim() || '',
   smtpFrom: process.env.SMTP_FROM || 'Abhyudaya 2027 <noreply@abhyudaya.org>',
+  enableEmailOtp: process.env.ENABLE_EMAIL_OTP === 'true',
   volunteerShowInviteeNames: process.env.VOLUNTEER_SHOW_INVITEE_NAMES !== 'false',
 };
