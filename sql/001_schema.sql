@@ -185,3 +185,16 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 
 CREATE INDEX IF NOT EXISTS idx_audit_logs_created
   ON audit_logs (created_at DESC);
+
+-- 8. Bhagavad Gita Journey Progress (Authenticated Participant Progress & Bookmarks)
+CREATE TABLE IF NOT EXISTS gita_progress (
+  user_id             UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  completed_chapters  JSONB NOT NULL DEFAULT '[]'::jsonb,
+  completed_topics    JSONB NOT NULL DEFAULT '[]'::jsonb,
+  bookmarked_topics   JSONB NOT NULL DEFAULT '[]'::jsonb,
+  last_chapter        INTEGER CHECK (last_chapter IS NULL OR (last_chapter >= 1 AND last_chapter <= 18)),
+  last_topic_id       VARCHAR(64),
+  last_activity_at    TIMESTAMPTZ,
+  created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

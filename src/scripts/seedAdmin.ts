@@ -15,7 +15,9 @@ async function seedAdmin() {
        can_scan_checkin, can_scan_prasadam, can_scan_gift
      ) VALUES ($1, $2, $3, $4, 'ADMIN', 'APPROVED', TRUE, TRUE, TRUE)
      ON CONFLICT (LOWER(email)) DO UPDATE
-     SET role = 'ADMIN',
+     SET full_name = EXCLUDED.full_name,
+         password_hash = EXCLUDED.password_hash,
+         role = 'ADMIN',
          approval_status = 'APPROVED',
          is_active = TRUE,
          can_scan_checkin = TRUE,

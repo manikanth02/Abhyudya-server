@@ -10,8 +10,10 @@ import { authRouter } from './routes/auth.js';
 import { passRouter } from './routes/pass.js';
 import { scannerRouter } from './routes/scanner.js';
 import { adminRouter } from './routes/admin.js';
+import { gitaRouter } from './routes/gita.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { ensureReferralSchemaAndBackfill } from './services/referralService.js';
+import { ensureGitaSchema } from './services/gitaService.js';
 
 const app = express();
 
@@ -32,6 +34,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/pass', passRouter);
 app.use('/api/scanner', scannerRouter);
 app.use('/api/admin', adminRouter);
+app.use('/api/gita', gitaRouter);
 
 app.use(errorHandler);
 
@@ -39,6 +42,9 @@ const server = app.listen(env.port, () => {
   console.log(`Abhyudaya API running on port ${env.port} (${env.nodeEnv})`);
   ensureReferralSchemaAndBackfill().catch((err) => {
     console.warn('[Referral Backfill Note]', err instanceof Error ? err.message : err);
+  });
+  ensureGitaSchema().catch((err) => {
+    console.warn('[Gita Schema Note]', err instanceof Error ? err.message : err);
   });
 });
 
